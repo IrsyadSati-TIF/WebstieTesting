@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - TaskFlow QA Automation Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+  <div id="navbar-root"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <h1 id="dashboard-heading" data-testid="dashboard-heading" class="text-2xl font-bold text-slate-900">
+          Dashboard Overview
+        </h1>
+        <p class="text-sm text-slate-500 mt-1">
+          Ringkasan data karyawan, tugas aktif, dan aktivitas terbaru secara real-time dari <code class="text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">localStorage</code>.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          id="reset-demo-btn"
+          data-testid="reset-demo-btn"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium shadow-sm tf-transition"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Stat Cards -->
+    <section aria-label="Statistics Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Total Employees</span>
+          <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="stat-total-employees" data-testid="stat-total-employees" class="mt-3 text-3xl font-bold text-slate-900">0</div>
+        <p class="mt-1 text-xs text-slate-400">Terdaftar di direktori</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Active Tasks</span>
+          <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="stat-active-tasks" data-testid="stat-active-tasks" class="mt-3 text-3xl font-bold text-slate-900">0</div>
+        <p class="mt-1 text-xs text-slate-400">Status To Do &amp; In Progress</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Completed Tasks</span>
+          <span class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="stat-completed-tasks" data-testid="stat-completed-tasks" class="mt-3 text-3xl font-bold text-slate-900">0</div>
+        <p class="mt-1 text-xs text-slate-400">Status Done</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Pending Review</span>
+          <span class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </span>
+        </div>
+        <div id="stat-pending-review" data-testid="stat-pending-review" class="mt-3 text-3xl font-bold text-slate-900">0</div>
+        <p class="mt-1 text-xs text-slate-400">Menunggu dikerjakan (To Do)</p>
+      </div>
+    </section>
+
+    <!-- Recent Activity Table -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Recent Activity</h2>
+          <p class="text-xs text-slate-500">Log perubahan terbaru pada aplikasi</p>
+        </div>
+        <a href="tasks.html" id="quick-go-tasks" data-testid="quick-go-tasks" class="text-sm font-medium text-blue-600 hover:text-blue-700">
+          Lihat Tasks Board &rarr;
+        </a>
+      </div>
+      <div class="overflow-x-auto">
+        <table id="recent-activity-table" data-testid="recent-activity-table" class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Actor</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Activity</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Module</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="recent-activity-tbody" data-testid="recent-activity-tbody" class="bg-white divide-y divide-slate-200">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const session = window.TaskFlowAuth.requireAuth();
+      if (!session) return;
+
+      window.TaskFlowAuth.renderNavbar('dashboard');
+
+      function renderDashboard() {
+        const employees = window.TaskFlowStorage.getEmployees();
+        const tasks = window.TaskFlowStorage.getTasks();
+        const activities = window.TaskFlowStorage.getActivities();
+
+        const activeTasksCount = tasks.filter((t) => t.status === 'To Do' || t.status === 'In Progress').length;
+        const completedTasksCount = tasks.filter((t) => t.status === 'Done').length;
+        const pendingReviewCount = tasks.filter((t) => t.status === 'To Do').length;
+
+        document.getElementById('stat-total-employees').textContent = employees.length;
+        document.getElementById('stat-active-tasks').textContent = activeTasksCount;
+        document.getElementById('stat-completed-tasks').textContent = completedTasksCount;
+        document.getElementById('stat-pending-review').textContent = pendingReviewCount;
+
+        const tbody = document.getElementById('recent-activity-tbody');
+        if (!activities.length) {
+          tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-slate-400">Belum ada aktivitas tercatat.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = activities
+          .slice(0, 8)
+          .map((act) => {
+            const esc = window.TaskFlowStorage.escapeHtml;
+            return `
+              <tr data-testid="activity-row">
+                <td class="px-6 py-3.5 font-medium text-slate-900 whitespace-nowrap">${esc(act.actor)}</td>
+                <td class="px-6 py-3.5 text-slate-700">${esc(act.action)}</td>
+                <td class="px-6 py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">${esc(act.module)}</span>
+                </td>
+                <td class="px-6 py-3.5 text-slate-500 whitespace-nowrap">${esc(act.timestamp)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      document.getElementById('reset-demo-btn').addEventListener('click', function () {
+        window.TaskFlowStorage.resetDemoData();
+        window.TaskFlowStorage.addActivity(session.name, 'Reset demo data to initial state', 'System');
+        renderDashboard();
+        window.TaskFlowStorage.showToast('Demo data berhasil di-reset ke kondisi awal.', 'info');
+      });
+
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legacy XPath Challenge - TaskFlow QA Automation Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+  <div id="navbar-root"></div>
+
+  <!--
+    PERHATIAN: Area <main> di bawah ini SENGAJA dibuat tanpa atribut id, name, maupun data-testid
+    untuk melatih teknik XPath (contains, normalize-space, starts-with, axis parent/following-sibling/ancestor).
+  -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <div class="flex items-start gap-3">
+        <span class="px-2.5 py-1 rounded-md bg-amber-200/80 text-amber-900 text-xs font-bold uppercase tracking-wider shrink-0">
+          XPath Only
+        </span>
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Legacy Report &amp; Reimbursement Portal</h1>
+          <p class="text-sm text-slate-700 mt-1">
+            Halaman ini sengaja tidak memiliki atribut <code class="bg-amber-100 px-1 rounded">id</code>, <code class="bg-amber-100 px-1 rounded">name</code>, maupun <code class="bg-amber-100 px-1 rounded">data-testid</code> pada seluruh konten utamanya. Gunakan strategi XPath relasional dan fungsi string untuk mengotomatisasi 4 tantangan di bawah ini.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skenario 1: Input Tanpa Label 'for' & Tanpa 'id' + Tombol dengan Class Acak -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div class="mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tantangan 1</span>
+        <h2 class="text-lg font-semibold text-slate-900">Input Laporan Proyek (Tanpa ID &amp; Class Tombol Acak)</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="flex flex-col gap-1.5">
+          <div class="text-sm font-medium text-slate-700">
+            <span>Kode Proyek</span>
+          </div>
+          <div class="relative">
+            <input
+              type="text"
+              placeholder="Contoh: PRJ-2026-QA"
+              class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="text-sm font-medium text-slate-700">
+            <span>Anggaran</span>
+          </div>
+          <div class="relative">
+            <input
+              type="text"
+              placeholder="Contoh: Rp 15.000.000"
+              class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm tf-transition legacy-random-submit-btn"
+        >
+          Simpan Laporan
+        </button>
+        <div class="text-sm font-medium text-emerald-700 hidden legacy-report-feedback"></div>
+      </div>
+    </section>
+
+    <!-- Skenario 2: Tabel Nested Tanpa ID & Teks Berspasi Ekstra -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tantangan 2</span>
+        <h2 class="text-lg font-semibold text-slate-900">Daftar Pengajuan Reimbursement (Nested DOM &amp; Extra Spaces)</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm legacy-reimburse-table">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Nama Pengaju</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Kategori</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Nominal</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+              <th class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-slate-200">
+            <tr>
+              <td class="px-6 py-4">
+                <div class="font-semibold text-slate-900">
+                  <span>   Budi Santoso   </span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-slate-600">
+                <span>  Perjalanan Dinas  </span>
+              </td>
+              <td class="px-6 py-4 text-slate-700 font-medium">Rp 1.250.000</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                  Pending
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex justify-end">
+                  <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold legacy-approve-btn">
+                    Approve
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">
+                <div class="font-semibold text-slate-900">
+                  <span>   Siti Rahmawati   </span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-slate-600">
+                <span>  Sertifikasi QA  </span>
+              </td>
+              <td class="px-6 py-4 text-slate-700 font-medium">Rp 2.800.000</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                  Pending
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex justify-end">
+                  <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold legacy-approve-btn">
+                    Approve
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">
+                <div class="font-semibold text-slate-900">
+                  <span>   Andi Wijaya   </span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-slate-600">
+                <span>  Konsumsi Tim  </span>
+              </td>
+              <td class="px-6 py-4 text-slate-700 font-medium">Rp 650.000</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                  Pending
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex justify-end">
+                  <button type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold legacy-approve-btn">
+                    Approve
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Skenario 3: Card Grid dengan Struktur Mirip -->
+    <section class="space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tantangan 3</span>
+        <h2 class="text-lg font-semibold text-slate-900">Pilih Paket Approval</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between legacy-package-card">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Paket Basic</h3>
+            <p class="text-xs text-slate-500 mt-1">Approval 1 level oleh Team Lead.</p>
+            <div class="mt-4 text-2xl font-extrabold text-slate-900">Rp 0<span class="text-xs font-normal text-slate-500"> / bulan</span></div>
+          </div>
+          <button type="button" class="mt-6 w-full py-2 px-4 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white text-sm font-semibold tf-transition legacy-select-pkg-btn">
+            Pilih Paket
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between legacy-package-card">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Paket Pro</h3>
+            <p class="text-xs text-slate-500 mt-1">Approval 2 level + audit log otomatis.</p>
+            <div class="mt-4 text-2xl font-extrabold text-slate-900">Rp 250.000<span class="text-xs font-normal text-slate-500"> / bulan</span></div>
+          </div>
+          <button type="button" class="mt-6 w-full py-2 px-4 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white text-sm font-semibold tf-transition legacy-select-pkg-btn">
+            Pilih Paket
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between legacy-package-card">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Paket Enterprise</h3>
+            <p class="text-xs text-slate-500 mt-1">Custom multi-department workflow &amp; SLA.</p>
+            <div class="mt-4 text-2xl font-extrabold text-slate-900">Rp 950.000<span class="text-xs font-normal text-slate-500"> / bulan</span></div>
+          </div>
+          <button type="button" class="mt-6 w-full py-2 px-4 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white text-sm font-semibold tf-transition legacy-select-pkg-btn">
+            Pilih Paket
+          </button>
+        </div>
+      </div>
+      <div class="text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-4 py-2.5 hidden legacy-package-feedback"></div>
+    </section>
+
+    <!-- Skenario 4: Dynamic Attribute & Prefix/Suffix -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div class="mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tantangan 4</span>
+        <h2 class="text-lg font-semibold text-slate-900">Notifikasi Status dengan Atribut Dinamis</h2>
+      </div>
+      <div
+        data-status="pending_00000"
+        class="p-4 rounded-lg bg-slate-100 border border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 legacy-dynamic-status-box"
+      >
+        <div class="text-sm text-slate-800">
+          <span class="font-semibold">Status Sinkronisasi Batch:</span>
+          <span class="ml-1 text-amber-700 font-medium">Menunggu Verifikasi Keuangan</span>
+        </div>
+        <span class="text-xs font-mono text-slate-500 legacy-token-label">attr: data-status="pending_..."</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/legacy-report.js"></script>
+</body>
+</html>
